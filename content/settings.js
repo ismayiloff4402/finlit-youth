@@ -7,6 +7,11 @@ window.FY_SETTINGS = {
   founder: "Angelina Jafarzade",
   instagram: { handle: "@finlityouth.az", url: "https://www.instagram.com/finlityouth.az/" },
 
+  // Public address of the site, without a trailing slash. Used for search engines
+  // (canonical link, sitemap). Change it if the site moves to its own domain,
+  // then run: node tools/build-seo.js
+  siteUrl: "https://finlityouth.netlify.app",
+
   // Professional email. Leave "" until it exists; email links stay hidden while empty.
   email: "finlityouth.az@gmail.com",
 
