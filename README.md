@@ -1,5 +1,7 @@
 # FINLIT Youth website: owner's guide
 
+Live site: **https://finlityouth.netlify.app**
+
 The FINLIT Youth website is a static site. It has no database and no build step, and it is free to host on Netlify. All text lives in the `content/` folder, in English and Azerbaijani.
 
 ---
@@ -11,7 +13,7 @@ The FINLIT Youth website is a static site. It has no database and no build step,
 | Mentors (add, edit, remove) | `content/mentors.js` |
 | Events (new workshop, date confirmed, results after an event) | `content/events.js` |
 | Founder and team | `content/team.js` |
-| Email, Instagram, survey link, default language | `content/settings.js` |
+| Email, Instagram, survey link, default language, site address | `content/settings.js` (then run `node tools/build-seo.js`) |
 | Any interface text (buttons, headings, descriptions) | `content/strings.js` |
 | Quiz questions | `content/quiz.js` |
 | Learning guides | `content/guides-src/en/*.md` and `content/guides-src/az/*.md`, then run `python3 tools/build-guides.py` |
@@ -79,10 +81,17 @@ To give full control to the new owner:
 
 ## 5. Things to fill in when ready
 
-- `content/settings.js` → `email`: the professional email address. It appears in the Contact section and footer automatically.
 - `content/events.js` → the workshop's exact date (change `when` and set `status: "confirmed"`).
 - `content/team.js` → team members and photos.
 - Official logo: the site draws a simplified version of the Instagram emblem. To use the original logo file instead, replace `favicon.svg`, `favicon.ico` and `apple-touch-icon.png`, and swap the emblem drawing in `app.js` (`EMBLEM`).
+
+## 6. Google and other search engines
+
+- The site is registered in **Google Search Console** (search.google.com/search-console) for `https://finlityouth.netlify.app/`. There you can see whether Google has indexed the site, which searches show it, and ask Google to re-check a page.
+- To give the new owner access: Search Console → **Settings → Users and permissions → Add user** (choose *Owner*).
+- Keep the `google-site-verification` line in `index.html`; removing it removes ownership.
+- After changing the homepage text, guides, email or Instagram, run `node tools/build-seo.js` so search engines see the same text. Claude does this automatically when it updates the site.
+- Biggest boost: put the site link in the Instagram bio, and ask the school or partners to link to it.
 
 ---
 
@@ -92,3 +101,4 @@ To give full control to the new owner:
 - **Tədbirlər:** `content/events.js`. Tarix təsdiqlənəndə `status: "confirmed"`, tədbir bitəndə `status: "completed"` yazın və real nəticələri əlavə edin.
 - **Formalardan gələn mesajlar:** Netlify → **Forms** bölməsində form aşkarlanmasını aktiv edin, sonra **Project configuration → Notifications → Emails and webhooks → Form submission notifications** bölməsində e-poçt ünvanı əlavə edin və gələn təsdiq məktubunda **Confirm** düyməsini sıxın.
 - **Claude ilə yeniləmə:** saytı GitHub-a yükləyin və Netlify-a qoşun. Sonra Claude-a sadə dillə yazın, məsələn: *"Sayta yeni mentor əlavə et: …"*. Claude faylı dəyişəcək, Netlify isə saytı avtomatik yeniləyəcək.
+- **Axtarış sistemləri (Google):** sayt Google Search Console-da qeydiyyatdadır. Sayt linkini Instagram bio-ya əlavə edin, bu Google-un saytı tez tapmasına kömək edir. `index.html`-dəki `google-site-verification` sətrini silməyin.

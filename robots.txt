@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://finlityouth.netlify.app/sitemap.xml
