@@ -26,21 +26,15 @@ Rules the site was built on:
 
 ---
 
-## 2. Recommended setup: GitHub + Netlify (updates go live automatically)
+## 2. How updates work
 
-Do this once:
+The files live in the GitHub repository **github.com/ismayiloff4402/finlit-youth** (public, so Netlify's free plan publishes changes from every collaborator). The Netlify project `finlityouth` is linked to it: every change saved to the `main` branch goes live at https://finlityouth.netlify.app within about a minute.
 
-1. Create a free GitHub account if you don't have one, and create a new repository, for example `finlit-youth`.
-2. Upload all files from this folder to the repository: on the repository page, choose **Add file → Upload files** and drag everything in.
-3. In Netlify: **Projects → Add new project → Import an existing project → GitHub**, then choose the repository and select **Deploy**. Netlify reads `netlify.toml`, so no build settings are needed.
-   (If the site was first published with drag-and-drop, you can import the repository as a new project and move the site name to it under **Domain management**.)
-4. After the first deploy, open **Forms** in Netlify and enable form detection.
-
-From then on, every change saved in the GitHub repository is published to the website automatically within about a minute.
+To edit a text without Claude: open the file on GitHub (for example `content/events.js`), click the pencil icon, change it, and click **Commit changes**.
 
 ### Updating with Claude
 
-Once the repository exists, connect GitHub in Claude and ask in plain words, for example:
+Connect GitHub in Claude and ask in plain words, for example:
 
 - *"Add a new mentor to the FINLIT Youth site: Leyla Mammadova, Financial Analyst at Example Bank, Azerbaijan, expertise budgeting and investing, LinkedIn … She has agreed to be listed. Photo attached."*
 - *"The first workshop is confirmed for 20 January 2027. Update the events page."*
@@ -48,10 +42,6 @@ Once the repository exists, connect GitHub in Claude and ask in plain words, for
 - *"Write a new guide about credit and debt in English and Azerbaijani."*
 
 Claude edits the right file in both languages and saves it to GitHub, and Netlify publishes the change. Instructions for Claude are in `CLAUDE.md`.
-
-### Updating without GitHub
-
-Edit the files on your computer, then in Netlify open the site's **Deploys** page and drag the whole folder onto the drop area at the bottom. The new version goes live immediately.
 
 ---
 
@@ -69,13 +59,24 @@ Each submission includes a `language` field (`en` or `az`) showing which version
 
 ---
 
-## 4. Handing the site over
+## 4. Who controls what
 
-To give full control to the new owner:
+| Service | Owner / access |
+| --- | --- |
+| GitHub repository | Owner: ismayiloff4402. Collaborator (can edit): finlityouth.az@gmail.com |
+| Netlify hosting | ismayiloff4402's Netlify team (free plan: only one member; inviting others needs a paid plan) |
+| Form messages | Emailed to finlityouth.az@gmail.com |
+| Google Search Console | Owners: the founder's Google account and finlityouth.az@gmail.com |
 
-- **GitHub:** Repository **Settings → Collaborators → Add people** (to share control), or **Settings → Transfer ownership** (to hand it over completely).
-- **Netlify:** invite them under **Team settings → Members**, or transfer the project to their own Netlify team. Then set the form notification email to their address.
-- **Claude:** they connect their own GitHub to Claude, and can then ask Claude for updates as shown above.
+To hand everything over completely later: GitHub **Settings → Transfer ownership**, then the new owner imports the repository into their own free Netlify account and takes over the `finlityouth` site name (release it on the old project first under **Project configuration → Change project name**), and re-adds the form email notifications.
+
+### For the new editor: using Claude
+
+1. Accept the GitHub invitation sent to finlityouth.az@gmail.com (create a GitHub account with that email if needed).
+2. Go to **claude.ai/code** (needs a paid Claude plan), connect GitHub, and choose `finlit-youth`.
+3. Ask in plain words, as in the examples above. If Claude opens a pull request, open it on GitHub and click **Merge**; the site updates a minute later.
+
+Without a paid Claude plan, edit the files directly on GitHub as described in section 2.
 
 ---
 
@@ -102,3 +103,4 @@ To give full control to the new owner:
 - **Formalardan gələn mesajlar:** Netlify → **Forms** bölməsində form aşkarlanmasını aktiv edin, sonra **Project configuration → Notifications → Emails and webhooks → Form submission notifications** bölməsində e-poçt ünvanı əlavə edin və gələn təsdiq məktubunda **Confirm** düyməsini sıxın.
 - **Claude ilə yeniləmə:** saytı GitHub-a yükləyin və Netlify-a qoşun. Sonra Claude-a sadə dillə yazın, məsələn: *"Sayta yeni mentor əlavə et: …"*. Claude faylı dəyişəcək, Netlify isə saytı avtomatik yeniləyəcək.
 - **Axtarış sistemləri (Google):** sayt Google Search Console-da qeydiyyatdadır. Sayt linkini Instagram bio-ya əlavə edin, bu Google-un saytı tez tapmasına kömək edir. `index.html`-dəki `google-site-verification` sətrini silməyin.
+- **Yeni redaktor üçün:** finlityouth.az@gmail.com ünvanına gələn GitHub dəvətini qəbul edin. Sonra **claude.ai/code** səhifəsində GitHub-u qoşun, `finlit-youth` layihəsini seçin və dəyişikliyi sadə dillə yazın. Claude pull request açarsa, GitHub-da **Merge** düyməsini sıxın. Pulsuz planda faylları birbaşa GitHub-da (karandaş işarəsi) redaktə edə bilərsiniz.
